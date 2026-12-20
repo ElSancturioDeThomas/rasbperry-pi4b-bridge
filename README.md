@@ -84,7 +84,7 @@ pip install -r requirements.txt
 python3 wake.py
 ```
 
-The first run downloads the small English Vosk model, about 40 MB, and prints progress. Say **Archimedes** or **Testing** as the whole word. Nearby words such as arch or aristotle are ignored. The speaker plays a chime, then listens for the next phrase and plays that phrase back. Ctrl+C stops.
+The first run downloads the small English Vosk model, about 40 MB, and prints progress. Say **Archimedes** or **Testing** as the whole word. Nearby words such as arch or aristotle are ignored. **Testing** plays a chime and returns to listening. **Archimedes** plays a chime, records the next phrase, plays a second chime, then plays that phrase back. Ctrl+C stops.
 
 If that download stalls, fetch the model by hand and run `wake.py` again:
 

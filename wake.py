@@ -4,7 +4,8 @@
 The recognizer runs offline with Vosk. The first run downloads the small
 English model into models/. A wake word must be the whole finished phrase,
 with high confidence. Nearby words such as arch or aristotle are ignored.
-After the chime, the next spoken phrase is played back on the speaker.
+Testing plays a chime and returns to listening. Archimedes plays a chime,
+records the next phrase, plays a second chime, then plays the phrase back.
 Ctrl+C stops.
 """
 
@@ -128,13 +129,24 @@ def main() -> int:
 
 def on_wake(word: str, playback: str | None, recorder: subprocess.Popen[bytes]) -> None:
     print(f"Wake: {word}")
+    if word == "testing":
+        if playback is not None:
+            speaker.play_phrase(playback, speaker.TESTING_CHIME, word)
+            drain(recorder, chunks=2)
+        print("Wake: listening again.")
+        return
+
     if playback is not None:
-        notes = speaker.ARCHIMEDES_CHIME if word == "archimedes" else speaker.TESTING_CHIME
-        speaker.play_phrase(playback, notes, word)
+        print("Wake: recording starts.")
+        speaker.play_phrase(playback, speaker.RECORD_START_CHIME, "record start")
         drain(recorder, chunks=2)
 
-    print("Wake: speak now. The phrase will play back.")
+    print("Wake: speak now.")
     left = record_utterance(recorder)
+    if playback is not None:
+        speaker.play_phrase(playback, speaker.RECORD_END_CHIME, "record end")
+        drain(recorder, chunks=2)
+
     if not left:
         print("Wake: no phrase heard.")
         return

@@ -21,8 +21,9 @@ AMPLITUDE = 8_000_000
 
 
 # Short answers after a wake word. Distinct so the two words sound different.
-ARCHIMEDES_CHIME = ((523, 140), (784, 220))
 TESTING_CHIME = ((659, 140), (659, 140), (880, 220))
+RECORD_START_CHIME = ((784, 120), (1047, 180))
+RECORD_END_CHIME = ((1047, 120), (784, 180))
 
 
 def play_startup(device: str | None = None) -> bool:
