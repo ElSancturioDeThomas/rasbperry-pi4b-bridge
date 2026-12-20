@@ -49,6 +49,7 @@ That overlay is already in Raspberry Pi OS. It exposes one I2S card for both the
 | `audio.py` | Finds the I2S card and writes WAV files. |
 | `speaker.py` | Plays the four-note startup tune on the MAX98357A. |
 | `microphone.py` | Records the INMP441, prints a live level bar, and plays the clip back. |
+| `wake.py` | Listens for the wake words Archimedes and Testing. |
 | `main.py` | Runs the speaker test, then the microphone test. |
 
 ## Run
@@ -73,6 +74,17 @@ python3 microphone.py
 ```
 
 `python3 main.py --speaker-only` or `--mic-only` does the same split from `main.py`.
+
+Wake words:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python3 wake.py
+```
+
+The first run downloads the small English Vosk model. Say **Archimedes** or **Testing**. The speaker answers with a short chime, then listening continues. Ctrl+C stops.
 
 `alsa-utils` provides `aplay` and `arecord`. If those commands are missing:
 

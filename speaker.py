@@ -20,6 +20,11 @@ NOTE_GAP_MS = 40
 AMPLITUDE = 8_000_000
 
 
+# Short answers after a wake word. Distinct so the two words sound different.
+ARCHIMEDES_CHIME = ((523, 140), (784, 220))
+TESTING_CHIME = ((659, 140), (659, 140), (880, 220))
+
+
 def play_startup(device: str | None = None) -> bool:
     if device is None:
         if not audio.ready():
@@ -45,6 +50,18 @@ def play_startup(device: str | None = None) -> bool:
         print("Check VIN 5V, GND, BCLK GPIO18, LRC GPIO19, DIN GPIO21, and the speaker leads.")
         return False
     print("Speaker: startup tune finished.")
+    return True
+
+
+def play_phrase(device: str, notes: tuple[tuple[int, int], ...], label: str) -> bool:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "phrase.wav"
+        write_tune(path, notes)
+        result = audio.run(["aplay", "-D", device, "-q", str(path)])
+    if result.returncode != 0:
+        print(f"Speaker: {label} failed.")
+        print(result.stderr.strip() or result.stdout.strip())
+        return False
     return True
 
 
