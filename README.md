@@ -84,7 +84,18 @@ pip install -r requirements.txt
 python3 wake.py
 ```
 
-The first run downloads the small English Vosk model. Say **Archimedes** or **Testing**. The speaker answers with a short chime, then listening continues. Ctrl+C stops.
+The first run downloads the small English Vosk model, about 40 MB, and prints progress. Say **Archimedes** or **Testing** as the whole word. Nearby words such as arch or aristotle are ignored. The speaker plays a chime, then listens for the next phrase and plays that phrase back. Ctrl+C stops.
+
+If that download stalls, fetch the model by hand and run `wake.py` again:
+
+```bash
+mkdir -p models
+cd models
+wget https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
+unzip vosk-model-small-en-us-0.15.zip
+cd ..
+python3 wake.py
+```
 
 `alsa-utils` provides `aplay` and `arecord`. If those commands are missing:
 
