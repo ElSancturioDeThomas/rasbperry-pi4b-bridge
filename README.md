@@ -41,6 +41,16 @@ dtoverlay=googlevoicehat-soundcard
 
 That overlay is already in Raspberry Pi OS. It exposes one I2S card for both the microphone and the amplifier.
 
+## Files
+
+| File | What it does |
+| --- | --- |
+| `hello.py` | Prints a greeting. |
+| `audio.py` | Finds the I2S card and writes WAV files. |
+| `speaker.py` | Plays the four-note startup tune on the MAX98357A. |
+| `microphone.py` | Records the INMP441, prints a live level bar, and plays the clip back. |
+| `main.py` | Runs the speaker test, then the microphone test. |
+
 ## Run
 
 Hello world:
@@ -49,13 +59,20 @@ Hello world:
 python3 hello.py
 ```
 
-Speaker and microphone:
+Both audio tests:
 
 ```bash
-python3 test_audio.py
+python3 main.py
 ```
 
-The script runs two tests. First it plays a short 440 Hz tone on the MAX98357A. Then it records four seconds from the INMP441, prints a live level bar while you speak, and plays that recording back. `python3 test_audio.py --speaker-only` or `--mic-only` runs one side.
+One side at a time:
+
+```bash
+python3 speaker.py
+python3 microphone.py
+```
+
+`python3 main.py --speaker-only` or `--mic-only` does the same split from `main.py`.
 
 `alsa-utils` provides `aplay` and `arecord`. If those commands are missing:
 
